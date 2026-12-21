@@ -49,4 +49,24 @@ def get_cookie():
 
     return {"cookie": ciphertext}
 ```
-# Phân tích đề bài
+## Phân tích đề bài
+- Đầu tiên thì chúng ta phải hiểu rõ cách thức mà bộ giải mã CBC hoạt động
+![](CBC-Mode-Decryption)
+- Ta có thể thấy tại stage đầu tiên, khi đi qua block cipher decryption đầu tiên thì bộ dùng **Initialization Vector** để XOR với plaintext đầu tiên rồi các stage sau mới XOR cho khối ciphertext trước đó
+- Ở đây, ta có thể khai thác một **lỗ hỏng** của bài này ở chỗ source code đã cho chúng ta thấy cookie gốc và cookie mà đề bài sẽ chấp nhận và nhả ra flag nên việc **Bit Flipping** các bit False thành True để đánh lừa chương trình EZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+
+- **MẤU CHỐT**: Phải XOR các bit trong ciphertext ở khối IV (Tức là khối đầu tiên) từ admin=False thành admin=True, các thành phần giữ nguyên thì chỉ việc XOR với 0, **LƯU Ý** False có 5 ký tự mà True chỉ có 4 ký tự nên đề bài split dấu ";" nên phải XOR với True;
+
+- **GIẢI THÍCH**: Chương trình chỉ quan tâm trong 3 khối plaintext có khối nào có keywords hay không thôi thì việc dễ nhất là khai thác vào khối 1, nơi mà plaintext chỉ phụ thuộc vào IV, các khối sau thì quá phức tạp
+## Script giải
+```python
+cookie = bytes.fromhex("386ef67cf49a64c24eac0a5fbd7f61f0b20e09c48199135664a5d81371a4ee4670eb5f1a9ce2376f9d26ebc269a8695d")
+iv = bytes.fromhex("386ef67cf49a64c24eac0a5fbd7f61f0")
+encrypted = bytes.fromhex("b20e09c48199135664a5d81371a4ee4670eb5f1a9ce2376f9d26ebc269a8695d")
+old = b"False"
+target = b"True;"
+iv_moi = bytearray(iv)
+for i in range(len(old)):
+    iv_moi[6+i] ^= old[i] ^ target[i]
+print(iv_moi.hex(), encrypted.hex())
+```
