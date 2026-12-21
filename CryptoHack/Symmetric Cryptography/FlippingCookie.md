@@ -70,3 +70,7 @@ for i in range(len(old)):
     iv_moi[6+i] ^= old[i] ^ target[i]
 print(iv_moi.hex(), encrypted.hex())
 ```
+**LỤMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM**
+![](FlippingCookieFlag)
+## Flag
+crypto{4u7h3n71c4710n_15_3553n714l}
