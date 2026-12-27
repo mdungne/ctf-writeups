@@ -44,7 +44,7 @@ ct = 243251053617903760309941844835411292373350655973075480264001352919865180151
 ## Phân tích đề bài
 - Nhìn vào file output.txt, ta nhận ra một điểm rất sus là dộ dài của ciphertext có kích thước nhỏ hơn rất nhiều so với n
 - Nhắc lại cách mà RSA mã hóa message là $c = m^e \bmod n$
-- Điều này có nghĩa là cách mã hóa này thật sự mạnh nếu m^e lớn hơn n nhiều lần còn nếu nó nhỏ hơn thì mod n không có tác dụng, để lộ ciphertext chính là message luôn
+- Nếu m^e < n thì phép mod n không có tác dụng, nên c = m^e đúng trên số nguyên, chỉ cần lấy căn bậc e là ra m. Nếu m^e > n thì không lấy căn trực tiếp được nữa, nhưng RSA vẫn cần padding ngẫu nhiên mới an toàn.
 - Bài này y chang như vậy nên chỉ việc lấy căn bậc e của ciphertext là ra message rồi chuyển sang chữ đọc được bằng cách dùng long_to_bytes là ra flag
 ## Script giải
 ```python
