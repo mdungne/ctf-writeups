@@ -44,4 +44,16 @@ ct = 243251053617903760309941844835411292373350655973075480264001352919865180151
 ## Phân tích đề bài
 - Nhìn vào file output.txt, ta nhận ra một điểm rất sus là dộ dài của ciphertext có kích thước nhỏ hơn rất nhiều so với n
 - Nhắc lại cách mà RSA mã hóa message là $c = m^e \bmod n$
-
+- Điều này có nghĩa là cách mã hóa này thật sự mạnh nếu m^e lớn hơn n nhiều lần còn nếu nó nhỏ hơn thì mod n không có tác dụng, để lộ ciphertext chính là message luôn
+- Bài này y chang như vậy nên chỉ việc lấy căn bậc e của ciphertext là ra message rồi chuyển sang chữ đọc được bằng cách dùng long_to_bytes là ra flag
+## Script giải
+```python
+from Crypto.Util.number import long_to_bytes
+import gmpy2
+ct = 243251053617903760309941844835411292373350655973075480264001352919865180151222189820473358411037759381328642957324889519192337152355302808400638052620580409813222660643570085177957
+e = 3
+root, exact = gmpy2.iroot(ct,e)
+print(long_to_bytes(root).decode())
+```
+## Flag
+crypto{N33d_m04R_p4dd1ng}
